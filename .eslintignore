@@ -1,0 +1,8 @@
+coverage
+*.json
+node_modules
+dist
+logs
+run
+.history
+

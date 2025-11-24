@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>混合错误示例 - HTML + CSS + JS</title>
+    <style>
+        /* CSS 错误 */
+        body {
+            background-color: #fff;
+            margin: 0
+            padding: 20px;  /* 缺少分号 */
+        }
+        
+        .container {
+            width: calc(100%-40px);  /* calc 缺少空格 */
+            colr: #333;  /* 拼写错误 */
+        }
+        
+        /* 空块 */
+        .empty {
+        }
+    </style>
+</head>
+<body>
+    <!-- HTML 错误: 未闭合标签 -->
+    <div class="container">
+        <h1>混合错误测试
+        
+        <!-- HTML 错误: 重复 ID -->
+        <div id="test">第一个</div>
+        <div id="test">第二个</div>
+        
+        <!-- HTML 错误: 属性没有引号 -->
+        <button onclick=handleClick()>点击</button>
+    
+    <script>
+        // JS 错误: 使用未定义变量
+        console.log(unknownVar);
+        
+        // JS 错误: 变量未使用
+        const unused = 123;
+        
+        // JS 错误: 缺少分号
+        const x = 1
+        const y = 2
+        
+        // JS 错误: 单引号
+        const msg = 'hello';
+        
+        // 函数定义（会被调用，所以不算错误）
+        function handleClick() {
+            // JS 错误: 访问不存在的元素
+            document.getElementById('nonexistent').innerHTML = 'test';
+        }
+        
+        // JS 错误: 使用 ==
+        if (x == '1') {
+            console.log('loose');
+        }
+    </script>
+</body>
+</html>
+

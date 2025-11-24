@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>完美的 HTML 文件</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f0f0;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            color: #333333;
+            margin-bottom: 20px;
+        }
+        
+        .button {
+            background-color: #007bff;
+            color: #ffffff;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png" alt="Google Logo">
+        <h1>欢迎使用 HTML Lint Service</h1>
+        <p>这是一个没有任何错误的完美 HTML 文件。</p>
+        <button class="button" id="testButton">点击我</button>
+        <div id="output"></div>
+    </div>
+
+    <script>
+        "use strict";
+        
+        const button = document.getElementById("testButton");
+        const output = document.getElementById("output");
+        
+        function handleClick() {
+            const timestamp = new Date().toLocaleString();
+            output.textContent = `按钮被点击于: ${timestamp}`;
+        }
+        
+        button.addEventListener("click", handleClick);
+    </script>
+</body>
+</html>
+

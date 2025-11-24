@@ -1,0 +1,51 @@
+{
+  "name": "html-lint-service",
+  "version": "2.0.0",
+  "description": "HTML Lint Service for validating Agent-generated HTML files with embedded CSS and JavaScript - Powered by Egg.js",
+  "private": true,
+  "egg": {
+    "declarations": true
+  },
+  "scripts": {
+    "start": "egg-scripts start --title=html-lint-service",
+    "stop": "egg-scripts stop --title=html-lint-service",
+    "dev": "egg-bin dev",
+    "debug": "egg-bin debug",
+    "test": "npm run lint -- --fix && npm run test-local",
+    "test-local": "egg-bin test",
+    "cov": "egg-bin cov",
+    "lint": "eslint .",
+    "ci": "npm run lint && npm run cov"
+  },
+  "keywords": [
+    "html",
+    "lint",
+    "eslint",
+    "stylelint",
+    "validation",
+    "eggjs"
+  ],
+  "author": "Llldmiao",
+  "license": "MIT",
+  "dependencies": {
+    "egg": "^3.30.0",
+    "egg-cors": "^2.2.3",
+    "egg-scripts": "^2.16.0",
+    "eslint": "^8.56.0",
+    "eslint-plugin-html": "^7.1.0",
+    "stylelint": "^16.1.0",
+    "stylelint-config-standard": "^36.0.0",
+    "stylelint-config-html": "^1.1.0",
+    "postcss-html": "^1.6.0",
+    "htmlhint": "^1.1.4"
+  },
+  "devDependencies": {
+    "egg-bin": "^6.13.0",
+    "egg-mock": "^5.15.0",
+    "eslint-config-egg": "^13.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}
+

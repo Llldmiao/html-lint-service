@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailwind CSS CDN 配置示例</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#667eea',
+                        secondary: '#764ba2',
+                        accent: '#f093fb',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    spacing: {
+                        '128': '32rem',
+                        '144': '36rem',
+                    },
+                    borderRadius: {
+                        '4xl': '2rem',
+                    }
+                }
+            },
+            // 自定义变体
+            variants: {
+                extend: {
+                    backgroundColor: ['active'],
+                    textColor: ['visited'],
+                }
+            }
+        }
+    </script>
+    
+    <!-- 自定义样式 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .glass-effect {
+                background: rgba(255, 255, 255, 0.1);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+            }
+        }
+        
+        @layer components {
+            .btn-primary {
+                @apply px-6 py-3 bg-gradient-to-r from-primary to-secondary text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 transition-all duration-200;
+            }
+            
+            .card {
+                @apply bg-white rounded-2xl shadow-xl p-6 hover:shadow-2xl transition-shadow duration-300;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-primary via-purple-500 to-secondary min-h-screen flex items-center justify-center p-4">
+    
+    <div class="container mx-auto max-w-4xl">
+        <!-- 主卡片 -->
+        <div class="card">
+            <h1 class="text-4xl font-bold text-gray-800 mb-2 text-center">
+                Tailwind CSS CDN 示例
+            </h1>
+            <p class="text-gray-600 text-center mb-8">
+                展示通过 CDN 引入并配置 Tailwind CSS 的完整用例
+            </p>
+            
+            <!-- 功能演示区域 -->
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+                <!-- 自定义颜色演示 -->
+                <div class="glass-effect p-6 rounded-4xl">
+                    <h2 class="text-2xl font-semibold text-white mb-4">自定义颜色</h2>
+                    <div class="space-y-3">
+                        <div class="bg-primary text-white px-4 py-2 rounded-lg">Primary Color</div>
+                        <div class="bg-secondary text-white px-4 py-2 rounded-lg">Secondary Color</div>
+                        <div class="bg-accent text-white px-4 py-2 rounded-lg">Accent Color</div>
+                    </div>
+                </div>
+                
+                <!-- 交互式表单 -->
+                <div class="bg-white p-6 rounded-4xl shadow-inner">
+                    <h2 class="text-2xl font-semibold text-gray-800 mb-4">交互式表单</h2>
+                    <form id="demoForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                用户名
+                            </label>
+                            <input 
+                                type="text" 
+                                id="username"
+                                class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition-all"
+                                placeholder="请输入用户名"
+                            >
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">
+                                邮箱
+                            </label>
+                            <input 
+                                type="email" 
+                                id="email"
+                                class="w-full px-4 py-2 border-2 border-gray-300 rounded-lg focus:border-secondary focus:ring-2 focus:ring-secondary/20 outline-none transition-all"
+                                placeholder="your@email.com"
+                            >
+                        </div>
+                        <button type="submit" class="btn-primary w-full">
+                            提交表单
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- 响应式网格 -->
+            <div class="mb-8">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">响应式网格布局</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-gradient-to-br from-blue-400 to-blue-600 text-white p-6 rounded-xl text-center">
+                        <div class="text-3xl font-bold">1</div>
+                        <div class="text-sm mt-2">第一项</div>
+                    </div>
+                    <div class="bg-gradient-to-br from-green-400 to-green-600 text-white p-6 rounded-xl text-center">
+                        <div class="text-3xl font-bold">2</div>
+                        <div class="text-sm mt-2">第二项</div>
+                    </div>
+                    <div class="bg-gradient-to-br from-yellow-400 to-yellow-600 text-white p-6 rounded-xl text-center">
+                        <div class="text-3xl font-bold">3</div>
+                        <div class="text-sm mt-2">第三项</div>
+                    </div>
+                    <div class="bg-gradient-to-br from-red-400 to-red-600 text-white p-6 rounded-xl text-center">
+                        <div class="text-3xl font-bold">4</div>
+                        <div class="text-sm mt-2">第四项</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 动态内容区域 -->
+            <div class="bg-gray-50 rounded-xl p-6">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-4">动态内容</h2>
+                <div id="output" class="bg-white rounded-lg p-4 min-h-[100px] border-2 border-dashed border-gray-300">
+                    <p class="text-gray-500 text-center">这里将显示动态内容...</p>
+                </div>
+                <div class="flex gap-3 mt-4">
+                    <button 
+                        id="addContentBtn"
+                        class="flex-1 px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-colors"
+                    >
+                        添加内容
+                    </button>
+                    <button 
+                        id="clearContentBtn"
+                        class="flex-1 px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg transition-colors"
+                    >
+                        清空内容
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 页脚 -->
+        <div class="text-center mt-8 text-white">
+            <p class="text-sm opacity-90">
+                使用 Tailwind CSS CDN v3.x | 配置了自定义主题和工具类
+            </p>
+        </div>
+    </div>
+
+    <!-- JavaScript 交互逻辑 -->
+    <script>
+        "use strict";
+        
+        // DOM 元素引用
+        const demoForm = document.getElementById("demoForm");
+        const usernameInput = document.getElementById("username");
+        const emailInput = document.getElementById("email");
+        const outputDiv = document.getElementById("output");
+        const addContentBtn = document.getElementById("addContentBtn");
+        const clearContentBtn = document.getElementById("clearContentBtn");
+        
+        let contentCounter = 0;
+        
+        // 表单提交处理
+        demoForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+            
+            const username = usernameInput.value.trim();
+            const email = emailInput.value.trim();
+            
+            if (!username || !email) {
+                showNotification("请填写所有字段", "error");
+                return;
+            }
+            
+            if (!isValidEmail(email)) {
+                showNotification("请输入有效的邮箱地址", "error");
+                return;
+            }
+            
+            showNotification(`欢迎, ${username}! 邮箱: ${email}`, "success");
+            
+            // 清空表单
+            usernameInput.value = "";
+            emailInput.value = "";
+        });
+        
+        // 添加内容
+        addContentBtn.addEventListener("click", function() {
+            contentCounter++;
+            const newItem = document.createElement("div");
+            newItem.className = "mb-2 p-3 bg-primary/10 border-l-4 border-primary rounded animate-fade-in";
+            newItem.innerHTML = `
+                <span class="font-semibold text-primary">项目 ${contentCounter}:</span>
+                <span class="text-gray-700">动态添加的内容 - ${new Date().toLocaleTimeString()}</span>
+            `;
+            
+            if (outputDiv.querySelector("p.text-gray-500")) {
+                outputDiv.innerHTML = "";
+            }
+            
+            outputDiv.appendChild(newItem);
+        });
+        
+        // 清空内容
+        clearContentBtn.addEventListener("click", function() {
+            outputDiv.innerHTML = '<p class="text-gray-500 text-center">这里将显示动态内容...</p>';
+            contentCounter = 0;
+            showNotification("内容已清空", "info");
+        });
+        
+        // 邮箱验证函数
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        
+        // 通知函数
+        function showNotification(message, type = "info") {
+            const notification = document.createElement("div");
+            
+            const bgColors = {
+                success: "bg-green-500",
+                error: "bg-red-500",
+                info: "bg-blue-500"
+            };
+            
+            notification.className = `fixed top-4 right-4 ${bgColors[type]} text-white px-6 py-3 rounded-lg shadow-lg z-50 animate-slide-in`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.opacity = "0";
+                notification.style.transform = "translateX(100%)";
+                notification.style.transition = "all 0.3s ease";
+                
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+        
+        // 页面加载完成提示
+        window.addEventListener("load", function() {
+            console.log("Tailwind CSS CDN 配置已加载");
+            console.log("自定义主题:", tailwind.config.theme);
+        });
+    </script>
+    
+    <!-- 添加简单的动画样式 -->
+    <style>
+        @keyframes fade-in {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slide-in {
+            from {
+                opacity: 0;
+                transform: translateX(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .animate-fade-in {
+            animation: fade-in 0.3s ease;
+        }
+        
+        .animate-slide-in {
+            animation: slide-in 0.3s ease;
+        }
+    </style>
+</body>
+</html>
+

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>CSS 错误示例</title>
+    <style>
+        /* 错误1: 无效的十六进制颜色 */
+        .invalid-color {
+            color: #gggggg;
+            background-color: #12345;
+        }
+        
+        /* 错误2: calc() 函数中缺少空格 */
+        .invalid-calc {
+            width: calc(100%-20px);
+            height: calc(50px+10px);
+        }
+        
+        /* 错误3: 未知的 CSS 属性 */
+        .unknown-property {
+            colr: red;
+            bakground: blue;
+        }
+        
+        /* 错误4: 重复的属性 */
+        .duplicate-props {
+            color: red;
+            color: blue;
+            margin: 10px;
+            margin: 20px;
+        }
+        
+        /* 错误5: 空的样式块 */
+        .empty-block {
+        }
+        
+        /* 错误6: 未知的伪类 */
+        .invalid-pseudo:hoverr {
+            color: red;
+        }
+        
+        /* 错误7: 未知的伪元素 */
+        .invalid-pseudo-element::afterr {
+            content: "test";
+        }
+        
+        /* 错误8: 字体名称重复 */
+        .duplicate-font {
+            font-family: Arial, Arial, sans-serif;
+        }
+        
+        /* 错误9: 无效的 URL */
+        .invalid-url {
+            background-image: url();
+        }
+    </style>
+</head>
+<body>
+    <h1>CSS 错误测试</h1>
+    <div class="invalid-color">无效颜色</div>
+    <div class="invalid-calc">无效计算</div>
+    <div class="unknown-property">未知属性</div>
+</body>
+</html>
+

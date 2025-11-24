@@ -1,0 +1,8 @@
+{
+  "extends": "eslint-config-egg",
+  "rules": {
+    "strict": "off",
+    "array-bracket-spacing": "off"
+  }
+}
+

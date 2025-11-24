@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>HTML 结构错误示例</title>
+</head>
+<body>
+    <!-- 错误1: 标签未闭合 -->
+    <div class="container">
+        <h1>标题
+        <p>段落内容</p>
+    
+    <!-- 错误2: 属性值没有引号 -->
+    <div id=myDiv class=test-class>
+        内容
+    </div>
+    
+    <!-- 错误3: 重复的 ID -->
+    <div id="duplicate">第一个</div>
+    <div id="duplicate">第二个</div>
+    
+    <!-- 错误4: img 标签的 src 为空 -->
+    <img src="" alt="空图片">
+    
+    <!-- 错误5: 标签大小写混用 -->
+    <DIV>
+        <P>混合大小写</p>
+    </DIV>
+    
+    <!-- 错误6: 属性重复 -->
+    <div class="first" class="second">重复属性</div>
+    
+    <!-- 错误7: 特殊字符未转义 -->
+    <p>5 < 10 & 10 > 5</p>
+</body>
+</html>
+

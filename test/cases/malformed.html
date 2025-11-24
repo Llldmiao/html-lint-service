@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>严重畸形的 HTML</title>
+    <style>
+        body {
+            background: #fff
+            color #333;  /* 缺少冒号 */
+        
+        /* 未闭合的样式块 */
+        .test {
+            color: red;
+    </style>
+</head>
+<body>
+    <div class="container"
+        <h1>标题未闭合
+        <p>段落1
+        <p>段落2
+        
+        <div id=test1>
+            <span>内容
+        </div>
+        
+    <script>
+        // 严重的 JS 语法错误
+        const x = {
+            name: "test"
+            value: 123  // 缺少逗号
+        };
+        
+        function broken(
+            // 函数参数未闭合
+        
+        if (true {  // 缺少右括号
+            console.log("broken");
+        }
+        
+        // 字符串未闭合
+        const str = "hello
+        
+    </script>
+    
+    <!-- 标签完全混乱 -->
+    <div>
+        <span>
+            <p>
+        </span>
+    </div>
+    </p>
+
+</body>
+

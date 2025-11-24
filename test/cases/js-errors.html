@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript 错误示例</title>
+</head>
+<body>
+    <h1>JavaScript 错误测试</h1>
+    <div id="output"></div>
+
+    <script>
+        // 错误1: 使用未定义的变量
+        console.log(undefinedVariable);
+        
+        // 错误2: 变量声明但未使用
+        const unusedVariable = "我从未被使用";
+        
+        // 错误3: 重复声明变量
+        let myVar = 1;
+        let myVar = 2;
+        
+        // 错误4: 缺少分号（如果规则要求）
+        const a = 1
+        const b = 2
+        
+        // 错误5: 使用单引号（如果规则要求双引号）
+        const message = 'Hello World';
+        
+        // 错误6: 函数定义但未使用
+        function unusedFunction() {
+            return "never called";
+        }
+        
+        // 错误7: 使用 == 而不是 ===
+        if (a == "1") {
+            console.log("loose equality");
+        }
+        
+        // 错误8: 访问可能不存在的 DOM 元素
+        document.getElementById("nonExistent").textContent = "test";
+    </script>
+</body>
+</html>
+
