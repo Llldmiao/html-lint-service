@@ -62,7 +62,8 @@ class LintController extends Controller {
       ctx.body = result;
 
     } catch (error) {
-      ctx.logger.error('Lint error:', error);
+      // 只记录错误消息，不记录完整对象（减少日志量）
+      ctx.logger.error(`Lint error: ${error.message}`);
       ctx.status = 500;
       ctx.body = {
         success: false,
@@ -106,7 +107,8 @@ class LintController extends Controller {
       ctx.body = report;
 
     } catch (error) {
-      ctx.logger.error('Report error:', error);
+      // 只记录错误消息，不记录完整对象（减少日志量）
+      ctx.logger.error(`Report error: ${error.message}`);
       ctx.status = 500;
       ctx.type = 'text/plain';
       ctx.body = `错误: ${error.message}`;
@@ -168,7 +170,8 @@ class LintController extends Controller {
       };
 
     } catch (error) {
-      ctx.logger.error('Batch lint error:', error);
+      // 只记录错误消息，不记录完整对象（减少日志量）
+      ctx.logger.error(`Batch lint error: ${error.message}`);
       ctx.status = 500;
       ctx.body = {
         success: false,

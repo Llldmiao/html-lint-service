@@ -241,7 +241,8 @@ class LinterService extends Service {
         source: msg.source,
       }));
     } catch (error) {
-      this.ctx.logger.error('ESLint error:', error);
+      // 只记录错误消息，不记录完整对象（减少日志量）
+      console.error(`ESLint error: ${error.message}`);
       return [{
         line: 0,
         column: 0,
@@ -310,7 +311,8 @@ class LinterService extends Service {
 
       return [];
     } catch (error) {
-      this.ctx.logger.error('Stylelint error:', error);
+      // 只记录错误消息，不记录完整对象（减少日志量）
+      console.error(`Stylelint error: ${error.message}`);
       return [{
         line: 0,
         column: 0,

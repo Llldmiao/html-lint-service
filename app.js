@@ -26,7 +26,14 @@ class AppBootHook {
   async didReady() {
     // 应用已经启动完毕
     const { config } = this.app;
-    this.app.logger.info(`
+    
+    // 生产环境简化启动日志，减少输出
+    if (this.app.config.env === 'production') {
+      // 生产环境只输出一行简单日志
+      this.app.logger.warn(`HTML Lint Service v${config.appInfo.version} started on port ${config.cluster.listen.port}`);
+    } else {
+      // 开发环境保留详细日志
+      this.app.logger.info(`
 ╔═══════════════════════════════════════════════════════╗
 ║                                                       ║
 ║       HTML Lint Service 已启动                        ║
@@ -38,7 +45,8 @@ class AppBootHook {
 ║       作者: ${config.appInfo.author}                                  ║
 ║                                                       ║
 ╚═══════════════════════════════════════════════════════╝
-    `);
+      `);
+    }
   }
 
   async serverDidReady() {
